@@ -71,7 +71,8 @@ function matchesFuzzily(
         score,
         queryWords
           .map((word) => {
-            const wordIndex = normalizedItem.indexOf(word)
+            // the whole word, not the first substring occurrence (which may be inside another word)
+            const wordIndex = ` ${normalizedItem} `.indexOf(` ${word} `)
             return ([wordIndex, wordIndex + word.length - 1]: Range)
           })
           .sort(sortRangeTuple),
