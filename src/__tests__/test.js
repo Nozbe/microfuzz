@@ -301,4 +301,15 @@ describe('createFuzzySearch', () => {
     // new cases
     matchesNew('GH - Growth Hacking', 'growha', [0, 0], [6, 8], [12, 13])
   })
+
+  it(`highlights whole words when words match out of order`, () => {
+    matches('Joanna Ann Lee', 'lee ann', 1.9, [
+      [7, 9],
+      [11, 13],
+    ])
+    matches('Lee Joanna Ann', 'ann lee', 1.9, [
+      [0, 2],
+      [11, 13],
+    ])
+  })
 })
